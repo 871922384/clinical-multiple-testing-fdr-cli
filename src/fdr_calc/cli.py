@@ -115,6 +115,15 @@ def cmd_adjust(args: argparse.Namespace) -> int:
     adjusted = {m: adjust_one(pvals, m) for m in methods}
     rejections = {m: sum(1 for v in adjusted[m] if v <= args.alpha) for m in methods}
 
+    if args.svg:
+        plot = fdr_comparison_svg(
+            labels,
+            pvals,
+            {m: adjusted[m] for m in methods if m in ("bonferroni", "holm", "bh", "by")},
+            args.alpha,
+        )
+        Path(args.svg).write_text(plot, encoding="utf-8")
+
     if args.format == "json":
         payload = {
             "meta": {
@@ -169,10 +178,6 @@ def cmd_adjust(args: argparse.Namespace) -> int:
     text += "\n" + _render(_summary_table(summary), args.format)
     text += f"\n_{NOTE}_\n"
     _emit(text, args.output)
-
-    if args.svg:
-        svg = fdr_comparison_svg(labels, pvals, adjusted, args.alpha)
-        Path(args.svg).write_text(svg, encoding="utf-8")
     return 0
 
 
@@ -245,6 +250,18 @@ def cmd_spending(args: argparse.Namespace) -> int:
         fam: solve_boundaries(looks, fam, args.alpha, args.gamma) for fam in families
     }
 
+    if args.svg:
+        labelled = [
+            (
+                fam,
+                _FAMILY_LABELS[fam]
+                + (f" (gamma = {args.gamma:g})" if fam == "hsd" else ""),
+                designs[fam],
+            )
+            for fam in families
+        ]
+        Path(args.svg).write_text(alpha_spending_svg(labelled, args.alpha), encoding="utf-8")
+
     if args.format == "json":
         payload = {
             "meta": {
@@ -309,11 +326,6 @@ def cmd_spending(args: argparse.Namespace) -> int:
         "z solves the Armitage-McPherson-Rowe recursion with independent increments._\n"
     )
     _emit("\n".join(blocks) + notes, args.output)
-
-    if args.svg:
-        labelled = [(fam, _FAMILY_LABELS[fam] + (f" (gamma = {args.gamma:g})" if fam == "hsd" else ""), designs[fam]) for fam in families]
-        svg = alpha_spending_svg(labelled, args.alpha)
-        Path(args.svg).write_text(svg, encoding="utf-8")
     return 0
 
 
