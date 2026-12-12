@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, cite the metadata below."
+title: "clinical-multiple-testing-fdr-cli: zero-dependency multiple-testing correction and group-sequential alpha spending"
+type: software
+authors:
+  - name: "Rex"
+version: 1.0.0
+date-released: "2026-12-12"
+license: MIT
+repository-code: "https://github.com/871922384/clinical-multiple-testing-fdr-cli"
+url: "https://github.com/871922384/clinical-multiple-testing-fdr-cli"
+abstract: >-
+  Zero-dependency Python library and fdr-calc CLI implementing seven FWER/FDR
+  multiple-testing corrections (Bonferroni, Holm, Hochberg, Hommel, Sidak,
+  Benjamini-Hochberg, Benjamini-Yekutieli), Storey q-values, and Lan-DeMets
+  group-sequential alpha-spending boundaries (O'Brien-Fleming, Pocock,
+  Hwang-Shih-DeCani) solved with the Armitage-McPherson-Rowe recursion.
+  Adjusted p-values match R 4.6.1 stats::p.adjust() bit for bit.
+keywords:
+  - multiple testing correction
+  - false discovery rate
+  - family-wise error rate
+  - group sequential design
+  - alpha spending
+  - interim analysis
+  - clinical trials
+  - biostatistics
+  - reproducibility

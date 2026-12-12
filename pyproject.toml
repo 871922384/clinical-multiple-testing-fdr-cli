@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinical-multiple-testing-fdr-cli"
+version = "1.0.0"
+description = "Zero-dependency multiple-testing correction (Bonferroni, Holm, Hochberg, Hommel, Sidak, BH-FDR, BY-FDR, Storey q-value) and Lan-DeMets group-sequential alpha-spending boundaries"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rex" }]
+keywords = [
+    "multiple testing",
+    "false discovery rate",
+    "family-wise error rate",
+    "group sequential",
+    "alpha spending",
+    "clinical trials",
+    "biostatistics",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["build>=1.0"]
+
+[project.scripts]
+fdr-calc = "fdr_calc.cli:main"
+
+[project.urls]
+Homepage = "https://global.jikeyan.cn/en/"
+Repository = "https://github.com/871922384/clinical-multiple-testing-fdr-cli"
+Issues = "https://github.com/871922384/clinical-multiple-testing-fdr-cli/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+fdr_calc = ["py.typed"]
